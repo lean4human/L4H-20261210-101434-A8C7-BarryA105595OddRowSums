@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101434-A8C7-BarryA105595OddRowSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "The explicit formula in OEIS A105595 gives the entry in row $n$ and column $k$ of A105594 as\n\n$$\nT(n,k)=\\left(\\sum_{j=0}^{n}\n  \\left|\\mu\\!\\left(\\binom{n}{j}\\right)\\right|\n  \\left(\\binom{j}{k}\\bmod 2\\right)\\right)\\bmod 2.\n$$\n\nLet $a(n)=\\sum_{k=0}^{n}T(n,k)$ be the sum of row $n$. Prove that $a(n)$ is odd for every natural number $n$, including $n=0$.",
+          "title": "Barry's OEIS A105595 conjecture on odd row sums",
+          "value": "The result gives a uniform parity law for the row sums of the triangle defined by the Möbius function and binomial coefficients."
+        },
+        "zh": {
+          "statement": "按 OEIS A105595 的显式公式，三角形 A105594 第 $n$ 行第 $k$ 列的元素为\n\n$$\nT(n,k)=\\left(\\sum_{j=0}^{n}\n  \\left|\\mu\\!\\left(\\binom{n}{j}\\right)\\right|\n  \\left(\\binom{j}{k}\\bmod 2\\right)\\right)\\bmod 2.\n$$\n\n记第 $n$ 行的和为 $a(n)=\\sum_{k=0}^{n}T(n,k)$。证明对每个自然数 $n$（包括 $n=0$），$a(n)$ 都是奇数。",
+          "title": "巴里的 OEIS A105595 行和奇偶性猜想",
+          "value": "该结论确定了由莫比乌斯函数和二项式系数定义的三角形的每一行之和均为奇数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Barry"
+        ],
+        "locator": "OEIS A105595, COMMENTS, first paragraph (“Conjecture : all terms are odd.”) and second paragraph (Bing Gao’s proof, 22 September 2026). See FORMULA for the nested sum and OFFSET for the initial index.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry posed the parity conjecture in OEIS A105595 in 2005. Bing Gao’s comment of 22 September 2026 proves the oddness of every term. The cited TrureTuring declaration proves in Lean that the row sums given by the explicit formula are odd for every natural row index.",
+        "revision": "ad8c665f6a464c9653cbf336ed83765a36cb3023",
+        "sha256": "1570a0662bc331de551d2bcc8040547b1024af24b11d495074a954b0efffbb4a"
+      },
+      "state": "preparing",
+      "target_digest": "07b6919f333e2616d54a4a8e2a67287d9b60ec99801556c42cbcb97fb7b4f00d"
+    }
+  }
 }
