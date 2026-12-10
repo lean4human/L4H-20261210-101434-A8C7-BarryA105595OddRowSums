@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\nT(n,k)=\\left(\\sum_{j=0}^{n}\n  \\left|\\mu\\!\\left(\\binom{n}{j}\\right)\\right|\n  \\left(\\binom{j}{k}\\bmod 2\\right)\\right)\\bmod 2.\n$$",
+      "id": "entry",
+      "lean_fragment": "private def barryRowEntry (n k : ℕ) : ℕ :=\n  (∑ j ∈ Finset.range (n + 1),\n      Int.natAbs (ArithmeticFunction.moebius (Nat.choose n j)) *\n        (Nat.choose j k % 2)) % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)=\\sum_{k=0}^{n}T(n,k)$ be the sum of row $n$.",
+      "id": "row-sum",
+      "lean_fragment": "private def barryRowSum (n : ℕ) : ℕ :=\n  ∑ k ∈ Finset.range (n + 1), barryRowEntry n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)$ is odd for every natural number $n$, including $n=0$.",
+      "id": "all-rows-odd",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd (barryRowSum n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The row index is $n\\in\\{0,1,2,\\ldots\\}$, and the column index satisfies $0\\le k\\le n$.",
+      "id": "indices",
+      "lean_fragment": "private def barryRowSum (n : ℕ) : ℕ :=\n  ∑ k ∈ Finset.range (n + 1), barryRowEntry n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The function $\\mu$ is the Möbius function. For $k>j$, set $\\binom{j}{k}=0$. The notation $x\\bmod 2$ denotes the least nonnegative residue of $x$ modulo $2$.",
+      "id": "conventions",
+      "lean_fragment": "private def barryRowEntry (n k : ℕ) : ℕ :=\n  (∑ j ∈ Finset.range (n + 1),\n      Int.natAbs (ArithmeticFunction.moebius (Nat.choose n j)) *\n        (Nat.choose j k % 2)) % 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ad8c665f6a464c9653cbf336ed83765a36cb3023",
+  "reading": {
+    "en": {
+      "contribution": "The target records the explicit entry and row-sum formulas as natural-valued functions and asks for oddness uniformly from row zero onward.",
+      "credit": "Paul Barry posed the conjecture in OEIS A105595 in 2005. Bing Gao gave a written proof in the entry on 22 September 2026. The pinned TrureTuring declaration supplies the formal proof for the explicit formula.",
+      "motivation": "The question asks for the parity of every row sum of a triangle built from Möbius values and binomial coefficients. Its explicit formula specifies a separate reduction modulo two for each entry.",
+      "statement": "The explicit formula in OEIS A105595 gives the entry in row $n$ and column $k$ of A105594 as\n\n$$\nT(n,k)=\\left(\\sum_{j=0}^{n}\n  \\left|\\mu\\!\\left(\\binom{n}{j}\\right)\\right|\n  \\left(\\binom{j}{k}\\bmod 2\\right)\\right)\\bmod 2.\n$$\n\nLet $a(n)=\\sum_{k=0}^{n}T(n,k)$ be the sum of row $n$. Prove that $a(n)$ is odd for every natural number $n$, including $n=0$.",
+      "title": "Barry's OEIS A105595 conjecture on odd row sums"
+    },
+    "zh": {
+      "contribution": "冻结目标用自然数值的函数表达三角形元素及行和，并要求从零号行起逐行证明行和为奇数。",
+      "credit": "保罗·巴里于 2005 年在 OEIS A105595 提出猜想。Bing Gao 于 2026 年 9 月 22 日在该条目给出书面证明。固定的 TrureTuring 声明提供显式公式所述命题的形式化证明。",
+      "motivation": "莫比乌斯函数与二项式系数共同定义了这个数三角形。条目询问逐个元素模二以后，每一行的和是否为奇数。",
+      "statement": "按 OEIS A105595 的显式公式，三角形 A105594 第 $n$ 行第 $k$ 列的元素为\n\n$$\nT(n,k)=\\left(\\sum_{j=0}^{n}\n  \\left|\\mu\\!\\left(\\binom{n}{j}\\right)\\right|\n  \\left(\\binom{j}{k}\\bmod 2\\right)\\right)\\bmod 2.\n$$\n\n记第 $n$ 行的和为 $a(n)=\\sum_{k=0}^{n}T(n,k)$。证明对每个自然数 $n$（包括 $n=0$），$a(n)$ 都是奇数。",
+      "title": "巴里的 OEIS A105595 行和奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101434-A8C7-BarryA105595OddRowSums",
+  "review_scope": {
+    "boundary_cases": "At n = 0, both finite ranges consist of zero, and the binomial coefficients and absolute Möbius value at one give a row sum of one. For k > j, Nat.choose j k is zero.",
+    "correspondence": {
+      "conclusion": "The positive Lean proposition asserts Odd of the natural-valued row sum for each natural n, covering the full explicit sequence.",
+      "correspondence": "The two finite sums use the same inclusive bounds and the same nesting as OEIS FORMULA. The inner and outer choose arguments and the placement of the remainders match.",
+      "definitions": "barryRowEntry applies the absolute Möbius weight and the two modulo-two operations from FORMULA. barryRowSum adds those entries over the full finite row.",
+      "hypotheses": "The source and target range over every natural row number. Column and summation bounds are encoded by Finset.range (n + 1).",
+      "reviewer": "site-review-1aN6SC8Bfgt057SZzOrbQUKf1cGSpqSxx4_Y3KUppQM",
+      "scope": "The proposition concerns the displayed OEIS formula for A105595. The bibliography records Barry as proposer, Gao as author of the written proof, and the pinned TrureTuring declaration as formal proof.",
+      "source_statement": "The archived OEIS A105595 COMMENTS ask whether all terms are odd. FORMULA supplies the row-sum expression and OFFSET begins the sequence at index zero."
+    },
+    "dependencies": "The definitions and Odd use Mathlib. The distinct proof candidate imports the frozen Target and the pinned TrureTuring module, whose row-entry and row-sum bodies agree by unfolding.",
+    "domains": "The row index n and the column index k are natural numbers. Each occurrence of Finset.range (n + 1) lists the natural indices from zero through n.",
+    "nonvacuity": "Both finite ranges contain index zero for every natural n. The target asserts parity unconditionally for every row, and applies in particular to the initial row.",
+    "preparer": "site-publication-ad8c665f6a464c9653cbf336ed83765a36cb3023",
+    "reviewer": "site-review-1aN6SC8Bfgt057SZzOrbQUKf1cGSpqSxx4_Y3KUppQM",
+    "source_sha256": "1570a0662bc331de551d2bcc8040547b1024af24b11d495074a954b0efffbb4a",
+    "target_digest": "07b6919f333e2616d54a4a8e2a67287d9b60ec99801556c42cbcb97fb7b4f00d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Barry"
+    ],
+    "locator": "OEIS A105595, COMMENTS, first paragraph (“Conjecture : all terms are odd.”) and second paragraph (Bing Gao’s proof, 22 September 2026). See FORMULA for the nested sum and OFFSET for the initial index.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry posed the parity conjecture in OEIS A105595 in 2005. Bing Gao’s comment of 22 September 2026 proves the oddness of every term. The cited TrureTuring declaration proves in Lean that the row sums given by the explicit formula are odd for every natural row index.",
+    "revision": "ad8c665f6a464c9653cbf336ed83765a36cb3023",
+    "sha256": "1570a0662bc331de551d2bcc8040547b1024af24b11d495074a954b0efffbb4a"
+  },
+  "source_digest": "1570a0662bc331de551d2bcc8040547b1024af24b11d495074a954b0efffbb4a",
+  "sources": {
+    "README.md": {
+      "sha256": "1570a0662bc331de551d2bcc8040547b1024af24b11d495074a954b0efffbb4a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate def barryRowEntry (n k : ℕ) : ℕ :=\n  (∑ j ∈ Finset.range (n + 1),\n      Int.natAbs (ArithmeticFunction.moebius (Nat.choose n j)) *\n        (Nat.choose j k % 2)) % 2\n\nprivate def barryRowSum (n : ℕ) : ℕ :=\n  ∑ k ∈ Finset.range (n + 1), barryRowEntry n k\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd (barryRowSum n)\n",
+    "state": "preparing",
+    "target_digest": "07b6919f333e2616d54a4a8e2a67287d9b60ec99801556c42cbcb97fb7b4f00d"
+  },
+  "target_id": "proposition"
+}

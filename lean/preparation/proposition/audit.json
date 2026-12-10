@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The j range contains both endpoints, and terms with k greater than j contribute zero.",
+      "clause": "entry",
+      "conclusion": "The complete weighted sum is reduced modulo two, giving exactly the displayed binary entry.",
+      "definitions": "The weight is Int.natAbs of the Möbius value on choose n j. The other factor is choose j k reduced modulo two.",
+      "dependencies": "Finset.range, Nat.choose, ArithmeticFunction.moebius, Int.natAbs, and natural remainder express the operations in the formula.",
+      "hypotheses": "The row uses natural indices with k at most n. The total entry definition uses natural arguments and the usual zero extension for binomial coefficients.",
+      "nonvacuity": "At n = k = 0 the defining range has one term and both binomial coefficients equal one.",
+      "quantifiers": "For natural n and k in the row, j ranges over each integer from zero through n.",
+      "scope_and_credit": "A105595 FORMULA and the archived A105594 FORMULA give this explicit entry. Barry is credited for the sequence conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0, the row has one column. For every n, k = n occurs in the sum.",
+      "clause": "row-sum",
+      "conclusion": "The sum is the natural-valued term a(n) of A105595, with each entry already reduced modulo two.",
+      "definitions": "barryRowSum adds the natural values returned by barryRowEntry at those column indices.",
+      "dependencies": "The definition uses the preceding entry function and the Mathlib finite sum over Finset.range.",
+      "hypotheses": "The definition applies to every natural n with membership in the column range supplied by the finite sum itself.",
+      "nonvacuity": "The column range always contains zero and thus represents an actual row even at the starting index.",
+      "quantifiers": "For each natural row n, the summation ranges over every k from zero through n.",
+      "scope_and_credit": "The outer sum is OEIS A105595 FORMULA. The row number starts at zero as specified in OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero row is included by the universal Nat binder and agrees with the first listed term, one.",
+      "clause": "all-rows-odd",
+      "conclusion": "The positive proposition says that every a(n) is odd, matching the conjecture in COMMENTS.",
+      "definitions": "Odd applies to the natural-valued row sum, which adds precisely the entries defined by FORMULA.",
+      "dependencies": "The target uses Mathlib Odd and the preceding definitions. The pinned result proves precisely the unfolded proposition.",
+      "hypotheses": "The statement assumes only that n is a natural row index, with the column bounds already encoded by the definition.",
+      "nonvacuity": "The proposition asserts oddness for every natural n, including the concrete row n = 0.",
+      "quantifiers": "The universal binder covers all natural row numbers, exactly the terms beginning at the OFFSET index zero.",
+      "scope_and_credit": "Barry proposed the claim in 2005. Gao supplied the 2026 written proof, and TrureTuring supplies the pinned Lean result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero row has only column zero. Both zero and n belong to the column range for every natural n.",
+      "clause": "indices",
+      "conclusion": "The finite sum ranges over exactly the triangular row specified by the frozen assumptions.",
+      "definitions": "Lean Nat supplies the stated row domain, and Finset.range (n + 1) encodes the inclusive column bounds.",
+      "dependencies": "The types and finite range use the standard Mathlib natural-number operations, with membership equivalent to k < n + 1.",
+      "hypotheses": "The lower and upper column bounds determine the terms included in the sum for each n.",
+      "nonvacuity": "Every row has at least one admissible column, as zero belongs to Finset.range (n + 1).",
+      "quantifiers": "The row domain is the natural numbers and every row ranges over column indices k with zero at the lower end and n at the upper end.",
+      "scope_and_credit": "A105595 OFFSET fixes the starting row and FORMULA explicitly gives the bounds on the columns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Columns above j contribute zero. At j = k = 0 the binomial coefficient is one.",
+      "clause": "conventions",
+      "conclusion": "The two occurrences of remainder produce the least nonnegative residues, and the binomial zero convention agrees with Lean.",
+      "definitions": "ArithmeticFunction.moebius is the integer-valued Möbius function. Nat.choose gives the standard binomial coefficient and two is the natural remainder modulus.",
+      "dependencies": "Nat.choose incorporates the zero convention and natural remainder at modulus two has values zero and one.",
+      "hypotheses": "The inequality k > j triggers the zero case of Nat.choose j k. Each remainder is taken on a natural argument.",
+      "nonvacuity": "Both operations are defined for every pair of natural indices appearing in the sums, including the zero row.",
+      "quantifiers": "For each j in the defining sum, the binomial coefficient is evaluated at the natural column k.",
+      "scope_and_credit": "These conventions implement the arithmetic in the archived A105595 FORMULA for Barry’s row-sum conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "439180d0f65094ccd82e56e3569d683920c50dd665d7201117168f27c0c69301",
+  "repository": "lean4human/L4H-20261210-101434-A8C7-BarryA105595OddRowSums",
+  "reviewer_operation": "site-review-1aN6SC8Bfgt057SZzOrbQUKf1cGSpqSxx4_Y3KUppQM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the entry formula, row-sum definition, universal oddness, index bounds, and conventions for the Möbius function, binomial coefficients, and remainders. The five clauses cover these contents and match OEIS A105595 FORMULA, OFFSET, and the sole conjecture in COMMENTS. CROSSREFS lists A105596 as a related sequence. The archive identifies the A105594 entry formula with the same inner expression and documents the explicit-formula scope.",
+  "source_digest": "1570a0662bc331de551d2bcc8040547b1024af24b11d495074a954b0efffbb4a",
+  "target_id": "proposition"
+}

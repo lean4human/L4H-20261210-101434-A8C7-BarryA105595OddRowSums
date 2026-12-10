@@ -24,6 +24,30 @@
           "value": "该结论确定了由莫比乌斯函数和二项式系数定义的三角形的每一行之和均为奇数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0, both finite ranges consist of zero, and the binomial coefficients and absolute Möbius value at one give a row sum of one. For k > j, Nat.choose j k is zero.",
+        "correspondence": {
+          "conclusion": "The positive Lean proposition asserts Odd of the natural-valued row sum for each natural n, covering the full explicit sequence.",
+          "correspondence": "The two finite sums use the same inclusive bounds and the same nesting as OEIS FORMULA. The inner and outer choose arguments and the placement of the remainders match.",
+          "definitions": "barryRowEntry applies the absolute Möbius weight and the two modulo-two operations from FORMULA. barryRowSum adds those entries over the full finite row.",
+          "hypotheses": "The source and target range over every natural row number. Column and summation bounds are encoded by Finset.range (n + 1).",
+          "reviewer": "site-review-1aN6SC8Bfgt057SZzOrbQUKf1cGSpqSxx4_Y3KUppQM",
+          "scope": "The proposition concerns the displayed OEIS formula for A105595. The bibliography records Barry as proposer, Gao as author of the written proof, and the pinned TrureTuring declaration as formal proof.",
+          "source_statement": "The archived OEIS A105595 COMMENTS ask whether all terms are odd. FORMULA supplies the row-sum expression and OFFSET begins the sequence at index zero."
+        },
+        "dependencies": "The definitions and Odd use Mathlib. The distinct proof candidate imports the frozen Target and the pinned TrureTuring module, whose row-entry and row-sum bodies agree by unfolding.",
+        "domains": "The row index n and the column index k are natural numbers. Each occurrence of Finset.range (n + 1) lists the natural indices from zero through n.",
+        "evidence": {
+          "audit_sha256": "490dd55ec77493bf9de25e9ccdc68fc81b9c02f94b8eb34d1368d1031e566750",
+          "owner_pull_request": 1,
+          "proposal_sha256": "439180d0f65094ccd82e56e3569d683920c50dd665d7201117168f27c0c69301"
+        },
+        "nonvacuity": "Both finite ranges contain index zero for every natural n. The target asserts parity unconditionally for every row, and applies in particular to the initial row.",
+        "preparer": "site-publication-ad8c665f6a464c9653cbf336ed83765a36cb3023",
+        "reviewer": "site-review-1aN6SC8Bfgt057SZzOrbQUKf1cGSpqSxx4_Y3KUppQM",
+        "source_sha256": "1570a0662bc331de551d2bcc8040547b1024af24b11d495074a954b0efffbb4a",
+        "target_digest": "07b6919f333e2616d54a4a8e2a67287d9b60ec99801556c42cbcb97fb7b4f00d"
+      },
       "source": {
         "authors": [
           "Paul Barry"
@@ -34,7 +58,7 @@
         "revision": "ad8c665f6a464c9653cbf336ed83765a36cb3023",
         "sha256": "1570a0662bc331de551d2bcc8040547b1024af24b11d495074a954b0efffbb4a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "07b6919f333e2616d54a4a8e2a67287d9b60ec99801556c42cbcb97fb7b4f00d"
     }
   }
